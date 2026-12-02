@@ -1,0 +1,10 @@
+literal q=2 m=1 r=1 codebooks=16 insertion_covers=4 forced=2
+literal q=2 m=2 r=1 codebooks=256 insertion_covers=32 forced=4
+literal q=2 m=3 r=1 codebooks=65536 insertion_covers=3821 forced=8
+literal q=2 m=2 r=2 codebooks=65536 insertion_covers=11824 forced=4
+literal q=3 m=1 r=1 codebooks=512 insertion_covers=39 forced=3
+avoidance q=2 w=0110 r=1 code_size=26 uncovered_hosts=0 first_uncovered=-
+avoidance q=2 w=0101 r=1 code_size=26 uncovered_hosts=1 first_uncovered=010101
+avoidance q=2 w=01110 r=2 code_size=99 uncovered_hosts=0 first_uncovered=-
+avoidance q=3 w=012 r=2 code_size=192 uncovered_hosts=0 first_uncovered=-
+PASS cases=64 host_instances=539002 target_instances=15309 literal_codebooks=131856

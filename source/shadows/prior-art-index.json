@@ -1,0 +1,298 @@
+{
+  "checked_local_date": "2026-12-02",
+  "indexes_note": "Ranked samples, up to eight hits per query. Empty citation indexes are not an exhaustive novelty test.",
+  "anchor": {
+    "title": "New bounds for covering codes under insertions or deletions",
+    "id": "https://openalex.org/W7164916852",
+    "doi": "https://doi.org/10.48550/arxiv.2606.15379",
+    "citing_query": "https://api.openalex.org/works?filter=cites:W7164916852&per_page=100",
+    "citing_count": 0,
+    "citing_titles": []
+  },
+  "searches": [
+    {
+      "index": "OpenAlex",
+      "query": "insertion covering deletion covering codes non-equivalence",
+      "url": "https://api.openalex.org/works?search=insertion+covering+deletion+covering+codes+non-equivalence&per_page=8&filter=to_publication_date%3A2026-12-02&select=id%2Cdoi%2Cdisplay_name%2Cpublication_date",
+      "hits": [
+        {
+          "title": "New bounds for covering codes under insertions or deletions",
+          "id": "https://openalex.org/W7164916852",
+          "doi": "https://doi.org/10.48550/arxiv.2606.15379",
+          "date": "2026-06-13"
+        },
+        {
+          "title": "Nonasymptotic Upper Bounds for Deletion Correcting Codes",
+          "id": "https://openalex.org/W2025117621",
+          "doi": "https://doi.org/10.1109/tit.2013.2257917",
+          "date": "2013-04-12"
+        },
+        {
+          "title": "On de Bruijn Covering Sequences and Arrays",
+          "id": "https://openalex.org/W4401692004",
+          "doi": "https://doi.org/10.1109/isit57864.2024.10619219",
+          "date": "2024-07-07"
+        },
+        {
+          "title": "Coverings of general digraphs",
+          "id": "https://openalex.org/W4400120791",
+          "doi": "https://doi.org/10.26493/1855-3974.3267.7d4",
+          "date": "2025-06-20"
+        },
+        {
+          "title": "RNA-Editing with Combined Insertion and Deletion Preserves Regularity",
+          "id": "https://openalex.org/W2002652469",
+          "doi": "https://doi.org/10.7561/sacs.2013.1.39",
+          "date": "2013-01-01"
+        },
+        {
+          "title": "Combining Insertion and Deletion in RNA-editing Preserves Regularity",
+          "id": "https://openalex.org/W2168901425",
+          "doi": "https://doi.org/10.4204/eptcs.100.4",
+          "date": "2012-11-15"
+        },
+        {
+          "title": "Introduction to Quantum Deletion Error-Correcting Codes",
+          "id": "https://openalex.org/W4398162167",
+          "doi": "https://doi.org/10.1587/transfun.2024tai0001",
+          "date": "2024-05-21"
+        },
+        {
+          "title": "Concordance and the Smallest Covering Set of Preference Orderings",
+          "id": "https://openalex.org/W2523322197",
+          "doi": "https://doi.org/10.48550/arxiv.1609.04722",
+          "date": "2016-09-15"
+        }
+      ]
+    },
+    {
+      "index": "OpenAlex",
+      "query": "deletion shadow subsequence insertion covering forced words",
+      "url": "https://api.openalex.org/works?search=deletion+shadow+subsequence+insertion+covering+forced+words&per_page=8&filter=to_publication_date%3A2026-12-02&select=id%2Cdoi%2Cdisplay_name%2Cpublication_date",
+      "hits": [
+        {
+          "title": "A Survey of Automated Presentation Coaching: Systems, Methods, and Open Challenges",
+          "id": "https://openalex.org/W7166841398",
+          "doi": "https://doi.org/10.18653/v1/2026.bea-1.4",
+          "date": "2026-01-01"
+        },
+        {
+          "title": "Correcting Diacritics and Typos with a ByT5 Transformer Model",
+          "id": "https://openalex.org/W4210821953",
+          "doi": "https://doi.org/10.3390/app12052636",
+          "date": "2022-03-03"
+        },
+        {
+          "title": "Security strategies in genomic files",
+          "id": "https://openalex.org/W3041990088",
+          "doi": "https://doi.org/10.5821/dissertation-2117-190249",
+          "date": "2020-05-15"
+        },
+        {
+          "title": "Pattern Discovery from Biosequences",
+          "id": "https://openalex.org/W2647121973",
+          "doi": null,
+          "date": "2002-11-01"
+        },
+        {
+          "title": "Unsupervised Speech Recognition at the Syllable Level",
+          "id": "https://openalex.org/W7204203107",
+          "doi": "https://doi.org/10.18653/2026.emnlp-main.90",
+          "date": "2026-01-01"
+        },
+        {
+          "title": "AI-Driven Alarm Management in Industrial Systems: Methods and Applications",
+          "id": "https://openalex.org/W7223566770",
+          "doi": "https://doi.org/10.2738/engai.2026.0003",
+          "date": "2026-01-01"
+        },
+        {
+          "title": "Prolegomena to a critical edition of the Chronicle of Matthew of Edessa, with a discussion of computer-aided methods used to edit the text",
+          "id": "https://openalex.org/W2107616527",
+          "doi": "https://doi.org/10.5287/ora-bm5mddxyk",
+          "date": "2009-01-01"
+        },
+        {
+          "title": "Cloned Transactions : A New Execution Concept for Transactional Memory",
+          "id": "https://openalex.org/W2280296165",
+          "doi": "https://doi.org/10.15480/882.1240",
+          "date": "2015-01-01"
+        }
+      ]
+    },
+    {
+      "index": "Crossref",
+      "query": "covering codes using insertions or deletions subsequence covering non-equivalence",
+      "url": "https://api.crossref.org/works?query.bibliographic=covering+codes+using+insertions+or+deletions+subsequence+covering+non-equivalence&filter=until-pub-date%3A2026-12-02&rows=8&select=DOI%2Ctitle%2Cpublished",
+      "hits": [
+        {
+          "title": "Covering Codes for Insertions and Deletions",
+          "doi": "10.1109/isit44484.2020.9174295",
+          "date": [
+            [
+              2020,
+              6
+            ]
+          ]
+        },
+        {
+          "title": "Covering Codes Using Insertions or Deletions",
+          "doi": "10.1109/tit.2020.2985691",
+          "date": [
+            [
+              2021,
+              6
+            ]
+          ]
+        },
+        {
+          "title": "The equivalence between correctability of deletions and insertions of separable states in quantum codes",
+          "doi": "10.1109/itw48936.2021.9611450",
+          "date": [
+            [
+              2021,
+              10,
+              17
+            ]
+          ]
+        },
+        {
+          "title": "Algebraic Codes",
+          "doi": "10.1016/s0924-6509(97)80013-x",
+          "date": [
+            [
+              1997
+            ]
+          ]
+        },
+        {
+          "title": "Perfect Codes",
+          "doi": "10.1016/s0924-6509(97)80014-1",
+          "date": [
+            [
+              1997
+            ]
+          ]
+        },
+        {
+          "title": "Covering Codes",
+          "doi": "10.1016/s0924-6509(97)x8001-8",
+          "date": [
+            [
+              1997
+            ]
+          ]
+        },
+        {
+          "title": "Predatory Short-Selling and Covering Around Pre-Announced Deletions from Index Composition: Evidence from the Nikkei 225 Deletions",
+          "doi": "10.2139/ssrn.2312012",
+          "date": [
+            [
+              2013
+            ]
+          ]
+        },
+        {
+          "title": "Reed-Muller Codes",
+          "doi": "10.1016/s0924-6509(97)80012-8",
+          "date": [
+            [
+              1997
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "index": "Crossref",
+      "query": "intersection insertion deletion balls subsequence freeness",
+      "url": "https://api.crossref.org/works?query.bibliographic=intersection+insertion+deletion+balls+subsequence+freeness&rows=8&filter=until-pub-date%3A2026-12-02&select=title%2CDOI%2Cpublished",
+      "hits": [
+        {
+          "title": "The Intersection of Insertion and Deletion Balls",
+          "doi": "10.1109/itw48936.2021.9611515",
+          "date": [
+            [
+              2021,
+              10,
+              17
+            ]
+          ]
+        },
+        {
+          "title": "On the Intersection of Multiple Insertion (or Deletion) Balls and its Application to List Decoding Under the Reconstruction Model",
+          "doi": "10.1109/tit.2023.3319608",
+          "date": [
+            [
+              2024,
+              5
+            ]
+          ]
+        },
+        {
+          "title": "Minimum Size of Insertion/Deletion/Substitution Balls",
+          "doi": "10.1109/tit.2026.3732226",
+          "date": [
+            [
+              2026,
+              11
+            ]
+          ]
+        },
+        {
+          "title": "Sample-Based Distance-Approximation for Subsequence-Freeness",
+          "doi": "10.1007/s00453-024-01233-4",
+          "date": [
+            [
+              2024,
+              5,
+              13
+            ]
+          ]
+        },
+        {
+          "title": "Optimal Distribution-Free Sample-Based Testing of Subsequence-Freeness",
+          "doi": "10.1137/1.9781611976465.22",
+          "date": [
+            [
+              2021,
+              1
+            ]
+          ]
+        },
+        {
+          "title": "Indel (Insertion‐Deletion Region, Insertion, Deletion, Gap)",
+          "doi": "10.1002/9780471650126.dob0345.pub2",
+          "date": [
+            [
+              2004,
+              10,
+              15
+            ]
+          ]
+        },
+        {
+          "title": "A subsequence-histogram method for generic vocabulary recognition over deletion channels",
+          "doi": "10.1109/isit.2009.5206011",
+          "date": [
+            [
+              2009,
+              6
+            ]
+          ]
+        },
+        {
+          "title": "Optimal Distribution-Free Sample-Based Testing of Subsequence-Freeness with One-Sided Error",
+          "doi": "10.1145/3512750",
+          "date": [
+            [
+              2022,
+              3,
+              23
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

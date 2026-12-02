@@ -1,0 +1,372 @@
+Project: deletion-shadows
+SHA-256: 39 files; 2 original manifests.
+Fresh source copy; no prior build cache.
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+
+[source/shadows] $ lake build
+ℹ [2/5] Built ForcedShadows
+info: .\.\.\.\ForcedShadows.lean:1095:0: 'ForcedShadows.forced_iff_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1096:0: 'ForcedShadows.forced_iff_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1097:0: 'ForcedShadows.forced_iff_no_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1098:0: 'ForcedShadows.forced_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1099:0: 'ForcedShadows.avoidance_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1100:0: 'ForcedShadows.binary_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1101:0: 'ForcedShadows.larger_alphabet_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1102:0: 'ForcedShadows.catalog_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1103:0: 'ForcedShadows.catalog_unique' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1104:0: 'ForcedShadows.catalog_length' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1105:0: 'ForcedShadows.palette_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1106:0: 'ForcedShadows.palette_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1107:0: 'ForcedShadows.palette_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/5] Built ExactDeletesAudit
+info: .\.\.\.\ExactDeletesAudit.lean:109:0: 'ExactDeletesAudit.audited_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ExactDeletesAudit.lean:110:0: 'ExactDeletesAudit.radius_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ExactDeletesAudit.lean:111:0: 'ExactDeletesAudit.empty_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ExactDeletesAudit.lean:112:0: 'ExactDeletesAudit.unary_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ExactDeletesAudit.lean:113:0: 'ExactDeletesAudit.reverse_counterexample' depends on axioms: [propext]
+info: .\.\.\.\ExactDeletesAudit.lean:114:0: 'ForcedShadows.protected_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+info: forced_shadows: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Exit 0
+
+[source/shadows] $ lake env lean --trust=0 -DwarningAsError=true ForcedShadows.lean
+'ForcedShadows.forced_iff_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.forced_iff_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.forced_iff_no_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.forced_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.avoidance_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.binary_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.larger_alphabet_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.catalog_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.catalog_unique' depends on axioms: [propext, Quot.sound]
+'ForcedShadows.catalog_length' depends on axioms: [propext, Quot.sound]
+'ForcedShadows.palette_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.palette_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.palette_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+[source/shadows] $ lake env lean --trust=0 -DwarningAsError=true ExactDeletesAudit.lean
+'ExactDeletesAudit.audited_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDeletesAudit.radius_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDeletesAudit.empty_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDeletesAudit.unary_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDeletesAudit.reverse_counterexample' depends on axioms: [propext]
+'ForcedShadows.protected_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+[source/shadows] $ python verify.py
+q,target_length,radius,host_words,forced_words,predicted_count
+2,0,1,4,1,1
+2,0,2,16,1,1
+2,0,3,64,1,1
+2,1,1,8,2,2
+2,1,2,32,2,2
+2,1,3,128,2,2
+2,2,1,16,4,4
+2,2,2,64,4,4
+2,2,3,256,4,4
+2,3,1,32,8,8
+2,3,2,128,8,8
+2,3,3,512,8,8
+2,4,1,64,14,14
+2,4,2,256,14,14
+2,4,3,1024,14,14
+2,5,1,128,22,22
+2,5,2,512,22,22
+2,5,3,2048,22,22
+2,6,1,256,32,32
+2,6,2,1024,32,32
+2,6,3,4096,32,32
+2,7,1,512,44,44
+2,7,2,2048,44,44
+2,7,3,8192,44,44
+2,8,1,1024,58,58
+2,8,2,4096,58,58
+2,8,3,16384,58,58
+2,9,1,2048,74,74
+2,9,2,8192,74,74
+2,9,3,32768,74,74
+2,10,1,4096,92,92
+2,10,2,16384,92,92
+2,10,3,65536,92,92
+2,11,1,8192,112,112
+2,11,2,32768,112,112
+2,11,3,131072,112,112
+3,0,1,9,1,1
+3,0,2,81,1,1
+3,1,1,27,3,3
+3,1,2,243,3,3
+3,2,1,81,9,9
+3,2,2,729,9,9
+3,3,1,243,21,21
+3,3,2,2187,21,21
+3,4,1,729,39,39
+3,4,2,6561,39,39
+3,5,1,2187,63,63
+3,5,2,19683,63,63
+3,6,1,6561,93,93
+3,6,2,59049,93,93
+4,0,1,16,1,1
+4,0,2,256,1,1
+4,1,1,64,4,4
+4,1,2,1024,4,4
+4,2,1,256,16,16
+4,2,2,4096,16,16
+4,3,1,1024,40,40
+4,3,2,16384,40,40
+4,4,1,4096,76,76
+4,4,2,65536,76,76
+5,0,1,25,1,1
+5,1,1,125,5,5
+5,2,1,625,25,25
+5,3,1,3125,65,65
+literal q=2 m=1 r=1 codebooks=16 insertion_covers=4 forced=2
+literal q=2 m=2 r=1 codebooks=256 insertion_covers=32 forced=4
+literal q=2 m=3 r=1 codebooks=65536 insertion_covers=3821 forced=8
+literal q=2 m=2 r=2 codebooks=65536 insertion_covers=11824 forced=4
+literal q=3 m=1 r=1 codebooks=512 insertion_covers=39 forced=3
+avoidance q=2 w=0110 r=1 code_size=26 uncovered_hosts=0 first_uncovered=-
+avoidance q=2 w=0101 r=1 code_size=26 uncovered_hosts=1 first_uncovered=010101
+avoidance q=2 w=01110 r=2 code_size=99 uncovered_hosts=0 first_uncovered=-
+avoidance q=3 w=012 r=2 code_size=192 uncovered_hosts=0 first_uncovered=-
+PASS cases=64 host_instances=539002 target_instances=15309 literal_codebooks=131856
+Matched finite-checks.csv.
+Exit 0
+
+[source/shadows] $ python audit_independent.py
+q,m,r,targets,found,formula
+1,0,0,1,1,1
+1,0,1,1,1,1
+1,0,4,1,1,1
+1,0,7,1,1,1
+1,1,0,1,1,1
+1,1,1,1,1,1
+1,1,4,1,1,1
+1,1,7,1,1,1
+1,2,0,1,1,1
+1,2,1,1,1,1
+1,2,4,1,1,1
+1,2,7,1,1,1
+1,3,0,1,1,1
+1,3,1,1,1,1
+1,3,4,1,1,1
+1,3,7,1,1,1
+1,4,0,1,1,1
+1,4,1,1,1,1
+1,4,4,1,1,1
+1,4,7,1,1,1
+1,5,0,1,1,1
+1,5,1,1,1,1
+1,5,4,1,1,1
+1,5,7,1,1,1
+1,6,0,1,1,1
+1,6,1,1,1,1
+1,6,4,1,1,1
+1,6,7,1,1,1
+2,0,0,1,1,1
+2,0,1,1,1,1
+2,0,2,1,1,1
+2,0,4,1,1,1
+2,0,5,1,1,1
+2,1,0,2,2,2
+2,1,1,2,2,2
+2,1,2,2,2,2
+2,1,4,2,2,2
+2,1,5,2,2,2
+2,2,0,4,4,4
+2,2,1,4,4,4
+2,2,2,4,4,4
+2,2,4,4,4,4
+2,2,5,4,4,4
+2,3,0,8,8,8
+2,3,1,8,8,8
+2,3,2,8,8,8
+2,3,4,8,8,8
+2,3,5,8,8,8
+2,4,0,16,16,16
+2,4,1,16,14,14
+2,4,2,16,14,14
+2,4,4,16,14,14
+2,4,5,16,14,14
+2,5,0,32,32,32
+2,5,1,32,22,22
+2,5,2,32,22,22
+2,5,4,32,22,22
+2,5,5,32,22,22
+2,6,0,64,64,64
+2,6,1,64,32,32
+2,6,2,64,32,32
+2,6,4,64,32,32
+2,6,5,64,32,32
+2,7,0,128,128,128
+2,7,1,128,44,44
+2,7,2,128,44,44
+2,7,4,128,44,44
+2,7,5,128,44,44
+3,0,0,1,1,1
+3,0,1,1,1,1
+3,0,3,1,1,1
+3,0,4,1,1,1
+3,1,0,3,3,3
+3,1,1,3,3,3
+3,1,3,3,3,3
+3,1,4,3,3,3
+3,2,0,9,9,9
+3,2,1,9,9,9
+3,2,3,9,9,9
+3,2,4,9,9,9
+3,3,0,27,27,27
+3,3,1,27,21,21
+3,3,3,27,21,21
+3,3,4,27,21,21
+3,4,0,81,81,81
+3,4,1,81,39,39
+3,4,3,81,39,39
+3,4,4,81,39,39
+3,5,0,243,243,243
+3,5,1,243,63,63
+3,5,3,243,63,63
+3,5,4,243,63,63
+4,0,0,1,1,1
+4,0,1,1,1,1
+4,0,2,1,1,1
+4,0,3,1,1,1
+4,1,0,4,4,4
+4,1,1,4,4,4
+4,1,2,4,4,4
+4,1,3,4,4,4
+4,2,0,16,16,16
+4,2,1,16,16,16
+4,2,2,16,16,16
+4,2,3,16,16,16
+4,3,0,64,64,64
+4,3,1,64,40,40
+4,3,2,64,40,40
+4,3,3,64,40,40
+4,4,0,256,256,256
+4,4,1,256,76,76
+4,4,2,256,76,76
+4,4,3,256,76,76
+5,0,0,1,1,1
+5,0,1,1,1,1
+5,0,2,1,1,1
+5,1,0,5,5,5
+5,1,1,5,5,5
+5,1,2,5,5,5
+5,2,0,25,25,25
+5,2,1,25,25,25
+5,2,2,25,25,25
+5,3,0,125,125,125
+5,3,1,125,65,65
+5,3,2,125,65,65
+m=4 R=1 omitted=((0, 1, 1, 0),) code_size=26 missing_hosts=0 shadow=15
+m=4 R=1 omitted=((1, 0, 0, 1),) code_size=26 missing_hosts=0 shadow=15
+m=4 R=1 omitted=((0, 1, 1, 0), (1, 0, 0, 1)) code_size=20 missing_hosts=2 shadow=14
+m=4 R=2 omitted=((0, 1, 1, 0),) code_size=42 missing_hosts=0 shadow=15
+m=4 R=2 omitted=((1, 0, 0, 1),) code_size=42 missing_hosts=0 shadow=15
+m=4 R=2 omitted=((0, 1, 1, 0), (1, 0, 0, 1)) code_size=26 missing_hosts=2 shadow=14
+reverse example: C={01}, both one-bit words covered, host 000 missed
+PASS total_triples=124 positive_radius_triples=94 zero_radius_triples=30 word_cases=4591 position_subset_comparisons=7
+Matched audit-independent.csv.
+Exit 0
+
+[source/descendants] $ lean --trust=0 -DwarningAsError=true Forced.lean
+'ForcedDescendants.avoiding_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.forced_iff_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.forced_iff_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.alphabet_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.forced_iff_accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.words_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.forced_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.binary_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.larger_alphabet_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.joint_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.sharp_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+[source/descendants] $ python check.py
+alphabet,short_length,radius,hosts,forced,targets
+2,1,1,8,2,2
+2,1,2,32,2,2
+2,1,3,128,2,2
+2,2,1,16,4,4
+2,2,2,64,4,4
+2,2,3,256,4,4
+2,3,1,32,8,8
+2,3,2,128,8,8
+2,3,3,512,8,8
+2,4,1,64,14,16
+2,4,2,256,14,16
+2,4,3,1024,14,16
+2,5,1,128,22,32
+2,5,2,512,22,32
+2,5,3,2048,22,32
+2,6,1,256,32,64
+2,6,2,1024,32,64
+2,6,3,4096,32,64
+2,7,1,512,44,128
+2,7,2,2048,44,128
+2,7,3,8192,44,128
+2,8,1,1024,58,256
+2,8,2,4096,58,256
+2,8,3,16384,58,256
+2,9,1,2048,74,512
+2,9,2,8192,74,512
+2,9,3,32768,74,512
+2,10,1,4096,92,1024
+2,10,2,16384,92,1024
+2,10,3,65536,92,1024
+3,1,1,27,3,3
+3,1,2,243,3,3
+3,2,1,81,9,9
+3,2,2,729,9,9
+3,3,1,243,21,27
+3,3,2,2187,21,27
+3,4,1,729,39,81
+3,4,2,6561,39,81
+3,5,1,2187,63,243
+3,5,2,19683,63,243
+3,6,1,6561,93,729
+3,6,2,59049,93,729
+4,1,1,64,4,4
+4,1,2,1024,4,4
+4,2,1,256,16,16
+4,2,2,4096,16,16
+4,3,1,1024,40,64
+4,3,2,16384,40,64
+4,4,1,4096,76,256
+4,4,2,65536,76,256
+4,5,1,16384,124,1024
+4,5,2,262144,124,1024
+# 52 parameter triples, 641152 hosts, 11050 individual target tests, zero disagreements
+# Joint witness and attaining 15-element deletion shadow passed for radii 1..7.
+Matched enumeration.csv.
+Exit 0
+
+[source/descendants] $ python ../../evidence/descendants/independent_check.py
+Binary m=4: enumerate all 65,536 candidate shadow sets for each radius
+  r=1, exact shadows=3, size of intersection=14, minimum size=15, missing=[(), ('0110',), ('1001',)]
+  r=2, exact shadows=3, size of intersection=14, minimum size=15, missing=[(), ('0110',), ('1001',)]
+  r=3, exact shadows=3, size of intersection=14, minimum size=15, missing=[(), ('0110',), ('1001',)]
+  r=4, exact shadows=3, size of intersection=14, minimum size=15, missing=[(), ('0110',), ('1001',)]
+  r=5, exact shadows=3, size of intersection=14, minimum size=15, missing=[(), ('0110',), ('1001',)]
+Direct enumeration of all codebooks on small parameter triples
+  q=1, m=0, r=2, codebooks=2, insertion covers=1
+  q=1, m=4, r=3, codebooks=2, insertion covers=1
+  q=2, m=0, r=2, codebooks=16, insertion covers=4
+  q=2, m=3, r=0, codebooks=256, insertion covers=1
+  q=2, m=2, r=2, codebooks=65536, insertion covers=11824
+  q=2, m=3, r=1, codebooks=65536, insertion covers=3821
+  q=3, m=1, r=1, codebooks=512, insertion covers=39
+  q=4, m=1, r=1, codebooks=65536, insertion covers=921
+Higher alphabets: compare individual target membership and cardinality
+  q=3, m=3, r=1, forced=21/27
+  q=3, m=3, r=2, forced=21/27
+  q=3, m=4, r=1, forced=39/81
+  q=4, m=3, r=1, forced=40/64
+  q=5, m=3, r=1, forced=65/125
+All independent checks passed.
+Exit 0
+
+PASS

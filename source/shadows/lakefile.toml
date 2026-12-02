@@ -1,0 +1,9 @@
+name = "forced_shadows"
+version = "1.1.0"
+defaultTargets = ["ForcedShadows", "ExactDeletesAudit"]
+
+[[lean_lib]]
+name = "ForcedShadows"
+
+[[lean_lib]]
+name = "ExactDeletesAudit"

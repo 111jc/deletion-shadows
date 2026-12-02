@@ -1,0 +1,10 @@
+[
+  {"args":["lake","build"],"cwd":"source/shadows"},
+  {"args":["lake","env","lean","--trust=0","-DwarningAsError=true","ForcedShadows.lean"],"cwd":"source/shadows"},
+  {"args":["lake","env","lean","--trust=0","-DwarningAsError=true","ExactDeletesAudit.lean"],"cwd":"source/shadows"},
+  {"args":["python","verify.py"],"cwd":"source/shadows","expect_stdout":"finite-checks.csv"},
+  {"args":["python","audit_independent.py"],"cwd":"source/shadows","expect_stdout":"audit-independent.csv"},
+  {"args":["lean","--trust=0","-DwarningAsError=true","Forced.lean"],"cwd":"source/descendants"},
+  {"args":["python","check.py"],"cwd":"source/descendants","expect_stdout":"enumeration.csv"},
+  {"args":["python","../../evidence/descendants/independent_check.py"],"cwd":"source/descendants"}
+]

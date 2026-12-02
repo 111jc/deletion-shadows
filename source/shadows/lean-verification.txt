@@ -1,0 +1,60 @@
+Research manuscript v1.1. Local verification on 2026-12-02.
+Sources copied into a clean directory without any compiled Lean artifacts.
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+
+e5f204dd5558afeced01c8c7e734ee4b1e17aebd943cf086bc53182bab18f5d4  ForcedShadows.lean
+ebdf0684def34ef03b21ac03f9796380822f17c6e51586ca1afcc7d69cdbe3c1  ExactDeletesAudit.lean
+
+$ lake build
+info: forced_shadows: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/5] Built ForcedShadows
+info: .\.\.\.\ForcedShadows.lean:1095:0: 'ForcedShadows.forced_iff_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1096:0: 'ForcedShadows.forced_iff_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1097:0: 'ForcedShadows.forced_iff_no_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1098:0: 'ForcedShadows.forced_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1099:0: 'ForcedShadows.avoidance_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1100:0: 'ForcedShadows.binary_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1101:0: 'ForcedShadows.larger_alphabet_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1102:0: 'ForcedShadows.catalog_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1103:0: 'ForcedShadows.catalog_unique' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1104:0: 'ForcedShadows.catalog_length' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1105:0: 'ForcedShadows.palette_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1106:0: 'ForcedShadows.palette_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ForcedShadows.lean:1107:0: 'ForcedShadows.palette_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/5] Built ExactDeletesAudit
+info: .\.\.\.\ExactDeletesAudit.lean:109:0: 'ExactDeletesAudit.audited_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ExactDeletesAudit.lean:110:0: 'ExactDeletesAudit.radius_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ExactDeletesAudit.lean:111:0: 'ExactDeletesAudit.empty_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ExactDeletesAudit.lean:112:0: 'ExactDeletesAudit.unary_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\ExactDeletesAudit.lean:113:0: 'ExactDeletesAudit.reverse_counterexample' depends on axioms: [propext]
+info: .\.\.\.\ExactDeletesAudit.lean:114:0: 'ForcedShadows.protected_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+Exit code 0.
+
+$ lake env lean --trust=0 -DwarningAsError=true ForcedShadows.lean
+'ForcedShadows.forced_iff_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.forced_iff_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.forced_iff_no_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.forced_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.avoidance_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.binary_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.larger_alphabet_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.catalog_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.catalog_unique' depends on axioms: [propext, Quot.sound]
+'ForcedShadows.catalog_length' depends on axioms: [propext, Quot.sound]
+'ForcedShadows.palette_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.palette_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedShadows.palette_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0.
+
+$ lake env lean --trust=0 -DwarningAsError=true ExactDeletesAudit.lean
+'ExactDeletesAudit.audited_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDeletesAudit.radius_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDeletesAudit.empty_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDeletesAudit.unary_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDeletesAudit.reverse_counterexample' depends on axioms: [propext]
+'ForcedShadows.protected_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0.
+
+All 19 printed axiom lists passed. No proof placeholders, locally introduced axioms, or native decision proofs.

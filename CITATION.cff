@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this proof and reproduction package, please cite the accompanying manuscript using the preferred citation below."
+type: software
+license: MIT
+title: "Which deletion descendants are forced by insertion covering? — proof and reproduction package"
+version: "1.0"
+authors:
+  - family-names: "Liang"
+    given-names: "Jiacong"
+preferred-citation:
+  type: unpublished
+  license: CC-BY-4.0
+  title: "Which deletion descendants are forced by insertion covering?"
+  authors:
+    - family-names: "Liang"
+      given-names: "Jiacong"
+  year: 2026
+  version: "1.0"
+  notes: "Author-review manuscript. Chinese author name: 梁家聪. 插入覆盖码必然覆盖哪些删除后代？"

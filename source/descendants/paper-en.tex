@@ -1,0 +1,115 @@
+\def\papertitle{Which deletion descendants are forced by insertion covering?}
+\def\shorttitle{Forced deletion descendants of insertion covers}
+\def\resulttypename{Theorem}\def\lemname{Lemma}\def\corname{Corollary}
+\input{layout}
+\title{Which deletion descendants are forced\\by insertion covering?}
+\author{梁家聪}
+\date{Manuscript v1.0 \quad 2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An insertion-covering code meets the deletion descendants of every word at a specified larger length. Which shorter words must in turn be descendants of some codeword in every such code? For every positive radius, we prove that a word is forced precisely when it uses at most two symbols and every run other than the first and last has length one. Over an alphabet of size \(q\), the number of forced words of length \(m\ge1\) is \(q+q(q-1)\binom m2\), independently of the radius. At binary length four, fourteen words are individually forced, while each insertion cover has at least fifteen distinct four-bit descendants. This minimum is attained. The classification, enumeration and sharp minimum are formalized in Lean~4.
+\end{abstract}
+\noindent\textbf{Keywords.} Insertion covering codes, deletion descendants, subsequence order, runs.\\
+\textbf{2020 Mathematics Subject Classification.} 94B25, 68R15.
+
+\section{The common deletion descendants}
+Write \(u\subw w\) when deleting positions of \(w\), while preserving the order of the remaining symbols, gives \(u\). Let \(\A\) be a finite alphabet of size \(q\ge1\). For \(r\le |w|\), put \(\D_r(w)=\{v\subw w:|v|=|w|-r\}\). For a code \(C\subseteq\A^n\), set \(\D_r(C)=\bigcup_{c\in C}\D_r(c)\). The code is an \(r\)-insertion cover if every word in \(\A^{n+r}\) contains some member of \(C\) as a subsequence.
+
+Lenz, Rashtchian, Siegel and Yaakobi studied the minimum sizes of insertion and deletion covers. Pikhurko, Verbitsky and Zhukovskii related optimal single-insertion covering density to Turán density. Xie, Sun and Ge showed that insertion and deletion covering differ. In particular, for \(n=r+4\) the binary words of length \(n\) avoiding \bits{0110} form an insertion cover. They also extended that obstruction to larger block lengths. \cite{lenz,pvz,xie}
+
+Fix the shorter length \(m\) and take \(n=m+r\). Our object is the intersection over all insertion covers at these parameters,
+\[
+ \F_{q,m,r}=\bigcap_{C\ \text{an }r\text{-insertion cover in }\A^{m+r}}\D_r(C).
+\]
+A \emph{run} is a maximal consecutive block of one symbol. Interior runs exclude the first and the last.
+\begin{thm}\label{main}
+For \(r\ge1\) and \(m\ge1\), a word \(u\in\A^m\) lies in \(\F_{q,m,r}\) if and only if it uses at most two symbols and every interior run of \(u\) has length one. Its membership is therefore independent of \(r\).
+\end{thm}
+For example, every binary insertion cover at \(m=5\) has a codeword containing \bits{00100}. At \(m=4\) precisely \bits{0110} and \bits{1001} can individually be missed. The intersection records a separate universal assertion for each target.
+
+\section{A witness criterion}
+Call \(H\) a \emph{witness} for \(u\) at radius \(r\) if \(|H|=|u|+2r\) and \(u\) survives every choice of at most \(r\) deletions from \(H\), in the sense that it is still a subsequence. It suffices to test exactly \(r\) deletions, since every longer surviving subsequence has a descendant of length \(|H|-r\).
+\begin{lem}\label{dual}
+A word \(u\) is forced if and only if it has a witness. If it has none, an insertion cover omitting \(u\) from its deletion descendants is
+\[
+ C_u=\{c\in\A^{m+r}:u\not\subw c\}.
+\]
+\end{lem}
+\begin{proof}
+An insertion cover must supply a codeword inside the witness, and every such intermediate word contains \(u\). Conversely, if \(u\) has no witness, every \(H\in\A^{m+2r}\) has a descendant of length \(m+r\) avoiding \(u\). That descendant belongs to \(C_u\), so \(C_u\) covers every \(H\).
+\end{proof}
+\begin{lem}\label{restrict}
+If \(u\) has a witness \(H\), then \(\wt H a\ge\wt u a+r\) for every symbol \(a\) used by \(u\). Every contiguous factor \(v\) of \(u\) also has a witness at radius \(r\).
+\end{lem}
+\begin{proof}
+Delete up to \(r\) occurrences of \(a\). At least \(\wt u a\) copies must remain. For the second assertion write \(u=pvs\) and discard the first \(|p|\) and last \(|s|\) symbols of \(H\). Apply any \(r\) deletions inside its remaining middle. With the outer pieces restored, the surviving word contains \(pvs\). The positions used for \(v\) lie in the middle because the embedding needs \(|p|\) earlier and \(|s|\) later positions. The middle has length \(|v|+2r\), as required.
+\end{proof}
+If \(u\) uses \(d\) symbols, summing the first inequality gives \(|H|\ge m+dr\). Thus \(d\le2\). If \(d=2\), both inequalities are equalities and \(H\) uses only those two symbols.
+
+\section{The local obstruction and the construction}
+\begin{lem}\label{bad}
+For \(a\ne b,\ k\ge2\) and \(r\ge1\), the word \(ab^ka\) has no witness.
+\end{lem}
+\begin{proof}
+Suppose \(H\) is a witness. It contains exactly \(r+2\) copies of \(a\) and \(r+k\) of \(b\). Delete the last \(r\) copies of \(a\). The two surviving copies must enclose at least \(k\) copies of \(b\). In the original \(H\), let \(S\) be the suffix starting at the second \(a\). It follows that \(\wt S b\le r\).
+
+Now delete the first \(a\) of \(H\) and then delete up to \(r-1\) copies of \(b\) in \(S\). All letters preceding \(S\) that survive are \(b\)'s. Inside \(S\) at most one \(b\) survives, so no two remaining \(a\)'s can enclose \(k\) copies of \(b\). These at most \(r\) deletions contradict the witness property.
+\end{proof}
+Any interior run of length \(k\ge2\) in a word with just two symbols gives a contiguous factor \(ab^ka\) after naming the letters suitably. Lemmas~\ref{restrict} and~\ref{bad} prove necessity in Theorem~\ref{main}.
+
+For sufficiency a constant target \(a^m\) has witness \(a^{m+2r}\). For a target using two symbols \(a,b\), write \(A_\ell\) for the length-\(\ell\) alternating word starting with \(a\). If there are \(\ell\ge2\) runs and all interior runs are singletons, then
+\[
+          u=a^i A_\ell z^j,\qquad H_t=a^i A_{\ell+2t}z^j\quad(t\ge0),
+\]
+where \(z\) is the last letter of \(A_\ell\) and \(i,j\) count the extra copies at the two ends. In particular \(H_0=u\).
+
+After any one deletion from \(H_{t+1}\) one can retain \(H_t\). For a deletion inside the alternating block, drop an adjacent letter as well. Removing an adjacent pair shortens the block by two with its phase intact. For a deletion among the \(i\) leading copies, drop the second letter of the alternating block. Its first letter replaces the lost leading copy, and its third starts the shorter block. The argument at the other end is the reversal of this one. Under successive deletions, track an embedded copy of the current \(H_s\). A deletion hitting it permits an embedded \(H_{s-1}\) by the one-deletion property. A deletion outside it leaves that smaller copy available as well. Thus \(H_r\) witnesses \(u\), completing the proof of Theorem~\ref{main}. For \bits{00100} the first witness in this construction is \bits{0010100}.
+
+\section{Enumeration and the first failures of covering}
+\begin{cor}\label{count}
+For \(m,r\ge1\),
+\[
+                  |\F_{q,m,r}|=q+q(q-1)\binom m2 .
+\]
+Every binary \(r\)-insertion cover is an \(r\)-deletion cover exactly for \(m\le3\). For \(q\ge3\) the corresponding threshold is \(m\le2\).
+\end{cor}
+\begin{proof}
+There are \(q\) constant words. In a nonconstant forced word the change positions, numbered among the \(m-1\) gaps, form one nonempty interval. Its endpoints have \(\binom m2\) choices. Choose the first symbol and the distinct second symbol in \(q(q-1)\) ways. The interval and ordered pair determine the entire word uniquely. For the thresholds, every binary word of length at most three satisfies the criterion, and a word starting with \bits{0110} followed by zeros supplies an obstruction at each larger length. For \(q\ge3\), any word using three distinct symbols is an obstruction, first possible at length three. Lemma~\ref{dual} supplies an omitting cover in each case.
+\end{proof}
+For a one-symbol alphabet all words are forced. The empty target is forced over any nonempty alphabet. At radius zero, insertion covering requires \(C=\A^m\).
+
+\subsection*{A sharp minimum at binary length four}
+The size of the intersection and the smallest size of an individual deletion shadow can differ. At the first binary failure of full covering we can determine both.
+\begin{thm}\label{joint}
+For every \(r\ge1\), the minimum of \(|\D_r(C)|\) over binary \(r\)-insertion covers of word length \(r+4\) is \(15\). The words \bits{0110} and \bits{1001} can each be omitted, but every such cover has at least one of them as a deletion descendant.
+\end{thm}
+\begin{proof}
+Take \(k=r+2\) consecutive pairs alternating in orientation, \(\bits{01},\bits{10},\bits{01},\ldots\), and concatenate them to obtain \(H\) of length \(2r+4\). Consider a subsequence of \(H\) avoiding both four-bit targets. Call a pair full or empty if the subsequence retains two or zero letters from it. Two full pairs of opposite orientations already contain one of the targets. Thus all full pairs have the same orientation, say \(ab\).
+
+Between consecutive full pairs there is at least one source pair, because the orientations alternate. An intervening retained \(a\) would form \(baab\) with the last letter of the first full pair and both letters of the second. An intervening retained \(b\) would form \(abba\) with both letters of the first and the first letter of the second. Hence each gap between consecutive full pairs contributes an empty pair. If there are \(F\) full and \(E\) empty pairs, then \(F\le E+1\), including when \(F=0\). The subsequence length is \(k+F-E\le k+1=r+3\).
+
+Some codeword of \(C\) is a subsequence of \(H\) of length \(r+4\), so it contains at least one target. Corollary~\ref{count} accounts for the other fourteen words. The avoidance cover \(C_{\bits{0110}}\) from Lemma~\ref{dual}, already constructed in \cite[Thm.~III.2]{xie}, omits \bits{0110} and consequently attains the lower bound. Exchanging the two symbols gives a cover omitting \bits{1001}.
+\end{proof}
+
+\clearpage
+\section{Formal proof and independent computation}
+In the companion \fileid{Forced.lean}, \fileid{Forced} quantifies over all insertion covers and \fileid{Robust} over all subsequences within the deletion budget. Theorem \fileid{forced\_iff\_feasible} proves Lemma~\ref{dual}. The proof of \fileid{alphabet\_classification} first treats arbitrary binary run profiles, then uses the letter-count inequality and letterwise maps to handle any inhabited alphabet with decidable equality. Theorem \fileid{forced\_count} counts the universal predicate on the full list of words of the given length. Its proof counts continuations of a word before its first change, during alternation and after alternation stops. The source uses Lean 4.19.0 and its standard distribution. The reported axiom dependencies are propositional extensionality, classical choice and quotient soundness. \cite{lean}
+
+Theorem \fileid{sharp\_fifteen} proves both the universal lower bound and attainment in Theorem~\ref{joint}. Its certificate tracks the lengths of the two greedily matched target prefixes. For the two orientations and each subword of one pair, the kernel checks a local inequality. Induction over the number of pairs yields the bound for arbitrary \(r\).
+
+The accompanying Python program computes the witness criterion independently. A bit represents one length-\(m\) target. Unions over single-deletion children collect all shorter targets at codeword length. Intersections over the next \(r\) deletion levels retain targets common to every intermediate word of a host. A final union ranges over hosts. Table~\ref{audit} reports comparisons of individual target memberships with the classification.
+
+\begin{table}[htbp]\centering
+\caption{Exhaustive comparisons. Counts are summed over the stated parameter ranges.}\label{audit}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+\(q\)&\(m\)&\(r\)&Parameter triples&Disagreements\\\midrule
+2&1--10&1--3&30&0\\3&1--6&1--2&12&0\\4&1--5&1--2&10&0\\\bottomrule
+\end{tabular}
+\end{table}
+
+The 52 triples comprise 641,152 host words and 11,050 individual target tests. A separate check tests both the two-pattern witness and the attaining cover for \(1\le r\le7\). The source, the per-triple counts and the verification transcript accompany both language editions.
+
+\paragraph{AI use.} The question, proof derivation, Lean implementation, independent checks and initial text of both editions were developed with OpenAI Codex in response to the named author's research request.
+\input{references}
+\end{document}

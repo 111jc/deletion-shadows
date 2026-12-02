@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,fontspec,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=teal]{hyperref}
+\IfFontExistsTF{SimSun}{\newfontfamily\han{SimSun}}{\newfontfamily\han{FandolSong-Regular.otf}}
+\newcommand{\authorname}{{\han 梁家聪}}
+\hypersetup{pdftitle={Forced deletion shadows of insertion-covering codes},pdfauthor={梁家聪},
+pdfsubject={A radius-independent classification in the subsequence order}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\subw}{\preceq}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathcal I}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\word}[1]{\mathtt{#1}}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\textfloatsep}{10pt}
+\setlength{\belowcaptionskip}{5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Forced deletion shadows of insertion-covering codes}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries Forced deletion shadows of\\[2pt] insertion-covering codes\par}
+\vspace{8pt}
+{\large Jiacong Liang \quad \authorname\par}
+\vspace{3pt}
+{\small Research manuscript, version 1.1, 2 December 2026\par}
+\end{center}
+
+\begin{abstract}
+An insertion-covering code of length $m+R$ meets the set of length-$(m+R)$ subsequences of every word of length $m+2R$. Which words of length $m$ must occur in its deletion shadow? For every positive radius, we prove that a word is forced precisely when it uses at most two letters and its change positions form an interval, possibly empty. Over $q$ letters the intersection of all such shadows therefore contains exactly $q+q(q-1)\binom{m}{2}$ words for $m\ge1$. Full deletion covering follows from insertion covering exactly up to $m=3$ over a binary alphabet and up to $m=2$ for $q\ge3$. The proof constructs a host that preserves each forced target under any choice of up to $R$ deletions and an avoidance code for each other target. The classification, enumeration and cutoffs are formalized in Lean~4.
+\end{abstract}
+\noindent\textbf{Keywords.} Insertion-covering code, deletion shadow, subsequence order, binary runs, formal proof.
+
+\section{The forced words}
+Let $\A$ be a finite nonempty alphabet of size $q$. Write $w\subw z$ if $w$ can be read at strictly increasing positions of $z$. For $m\ge0$ and $R\ge1$, let $C\subseteq\A^{m+R}$. It is an \emph{insertion covering} if every $z\in\A^{m+2R}$ has $c\subw z$ for some $c\in C$. Its \emph{deletion shadow} is
+\[
+ \D_R(C)=\{w\in\A^m:\ w\subw c\text{ for some }c\in C\}.
+\]
+Write $\F_{q}(m,R)$ for the intersection of $\D_R(C)$ over all insertion coverings $C$. For $w=w_1\cdots w_m$, put $J(w)=\{i:1\le i<m,\ w_i\ne w_{i+1}\}$. We admit the empty set as an interval.
+
+\begin{theorem}\label{th:main}
+For all $m\ge0$ and $R\ge1$, a word $w\in\A^m$ belongs to $\F_q(m,R)$ if and only if it uses at most two distinct letters and $J(w)$ is an interval.
+\end{theorem}
+At length four over $\{0,1\}$, the only words that some insertion covering can miss are $\word{0110}$ and $\word{1001}$. For example, $J(\word{0110})=\{1,3\}$, whereas $J(\word{0101})=\{1,2,3\}$. A different covering may witness the omission of each word. The quantifier over coverings is essential.
+
+\newpage
+\section{From covering codes to a single host}
+Lenz, Rashtchian, Siegel and Yaakobi studied the sizes of insertion and deletion coverings \cite{lenz}. Xie, Sun and Ge proved non-equivalence by exhibiting, for every $R\ge1$, the binary code of length $R+4$ avoiding $\word{0110}$ as a subsequence \cite[Theorem III.2]{xie}. Their Remark III.3 extends the separation to larger lengths. Theorem~\ref{th:main} determines the status of \emph{each} target word and gives the converse length thresholds.
+
+There is a related intersection problem. Bar-Lev, Sabary, Gershon and Yaakobi evaluate a one-insertion/one-deletion intersection for specified centers and give an algorithm at general radii \cite{balls}. In their notation our host condition below asks whether $\D_R(z)\subseteq\I_R(w)$ for \emph{some} center $z$ of prescribed length. Here $\I_R(w)$ is the set of length-$(m+R)$ supersequences of $w$. Distance to subsequence-freeness for a given text also occurs in property testing \cite{ron}. Our extremum ranges over the host and fixes its length as a function of the target and radius.
+
+Say that $z$ \emph{protects} $w$ at radius $R$ if every subsequence $d\subw z$ with $|z|-|d|\le R$ contains $w$. We use the term \emph{host} for a word of length $|w|+2R$.
+
+\begin{lemma}\label{lem:dual}
+A word $w$ is forced if and only if it has a protecting host. The code
+\[
+ C_w=\{c\in\A^{m+R}:\ w\not\subw c\}
+\]
+is an insertion covering exactly when $w$ is not forced.
+\end{lemma}
+\begin{proof}
+If $z$ protects $w$, every insertion covering supplies some $c\subw z$ obtained by exactly $R$ deletions. Hence $w\subw c$. If no host protects $w$, each $z\in\A^{m+2R}$ has a descendant avoiding $w$ after at most $R$ deletions. Further deletions preserve avoidance, so this descendant can be shortened to length $m+R$. It then lies in $C_w$. Conversely $C_w$ omits $w$ from its shadow by construction.
+\end{proof}
+
+\begin{lemma}\label{lem:factor}
+If $uvw$ has a protecting host, then its contiguous factor $v$ has a protecting host at the same radius.
+\end{lemma}
+\begin{proof}
+Remove the first $|u|$ and last $|w|$ positions of the host. For any choice of at most $R$ deletions in the remaining middle, make those deletions in the original host. An embedding of $uvw$ survives. The positions of its copy of $v$ follow at least $|u|$ positions and precede at least $|w|$, so they lie in the shortened middle. The new host has length $|v|+2R$.
+\end{proof}
+
+\noindent For any letter $a$ present in a protected target, the frequencies obey
+\begin{equation}\label{eq:margin}
+          |z|_a\ \ge\ |w|_a+R.
+\end{equation}
+Indeed, delete up to $R$ copies of $a$ from $z$. At least $|w|_a>0$ must remain. All other frequencies already dominate those of $w$ since $w\subw z$. Three distinct letters in $w$ would therefore require $|z|\ge |w|+3R$.
+
+\newpage
+\section{The binary obstruction and construction}
+First take $\A=\{0,1\}$. For either bit $a$, write $\bar a$ for the other bit. A \emph{run} is a maximal consecutive block of equal symbols.
+
+\begin{lemma}\label{lem:block}
+For $k\ge2$ and distinct bits $a,b$, the word $ab^ka$ has no protecting host.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:margin} a host would need at least $R+2$ copies of $a$ and $R+k$ copies of $b$. Their sum is the full host length, so both counts are exact. Retain any consecutive pair of occurrences of $a$ and delete all other $a$'s. The cost is exactly $R$. For $ab^ka$ to survive, the gap between the retained pair must contain at least $k$ copies of $b$. Summing over the $R+1$ disjoint gaps gives $R+k\ge k(R+1)$, or $R\ge kR$, a contradiction.
+\end{proof}
+
+If an internal run has length $k\ge2$, it is flanked by two copies of the other bit. Lemmas~\ref{lem:factor} and \ref{lem:block} exclude the entire target. Equivalently, successive indices in the ordered set $J(w)$ must differ by one. The two mechanisms that exclude a word are thus a third letter, or an internal run of length at least two on a two-letter alphabet.
+
+\begin{lemma}\label{lem:construct}
+Every binary word with singleton internal runs has a protecting host for every $R\ge1$.
+\end{lemma}
+\begin{proof}
+A constant word $a^m$ is protected by $a^{m+2R}$, which also treats the empty target. Otherwise let $h\ge2$ be the number of runs and $A_h(a)$ the alternating word of length $h$ that begins in $a$. Let $b$ be its last bit. For some $p,j\ge0$ the target has the form $w=a^p A_h(a)b^j$. For $0\le s\le R$, put
+\[
+                   z_s=a^p A_{h+2s}(a)b^j .
+\]
+Deleting any one position from $z_{s+1}$ leaves a word containing $z_s$. For a deletion within the alternating part, remove an adjacent position in the same part as well. Removing such a pair shortens the alternating part by two and preserves its starting and ending bits. For a deletion in the left pad, remove the second symbol of the alternating part. Its first symbol replaces the lost pad symbol. For a deletion in the right pad, use the penultimate symbol in the same way.
+
+To iterate, track an embedded copy of $z_s$ as deletions are exposed. A deletion inside that copy leaves $z_{s-1}$ embedded by the one-step assertion. A deletion outside the copy also leaves $z_{s-1}$ embedded since $z_{s-1}\subw z_s$. Thus $z_R$ protects $z_0=w$ and has the required length.
+\end{proof}
+
+For instance $\word{001011}$ has first and last runs of length two and two singleton internal runs. A radius-one host is $\word{00101011}$. This construction lets the reader build a host directly from the target without searching over codebooks.
+
+\newpage
+\section{Larger alphabets, counts and sharp cutoffs}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+For a letter map $f$, applying $f$ positionwise sends a protecting host for $w$ to one for $f(w)$. Any set of surviving positions in the image has the same preimage positions. If a protected word uses two letters, recode them as distinct bits and extend the recoding arbitrarily to the other letters. The resulting binary word is protected, so its change positions form an interval. Words with at least three letters were excluded by \eqref{eq:margin}. Conversely, replace the bits in the host of Lemma~\ref{lem:construct} by the two letters of the target. A constant or empty target is immediate. Lemma~\ref{lem:dual} transfers these statements to coverings.
+\end{proof}
+
+\begin{corollary}\label{cor:count}
+For $m\ge1$, the number of forced words is
+\begin{equation}\label{eq:count}
+             |\F_q(m,R)|=q+q(q-1)\binom{m}{2}.
+\end{equation}
+For $m=0$ the unique empty word is forced.
+\end{corollary}
+\begin{proof}
+There are $q$ constant words. A nonconstant forced word determines its first letter, its other letter, and a nonempty interval of the $m-1$ boundaries between consecutive positions. Conversely these data reconstruct the word by switching letters precisely at the selected boundaries. The number of nonempty intervals is $1+\cdots+(m-1)=\binom m2$.
+\end{proof}
+
+\begin{corollary}\label{cor:cut}
+For $q=2$, every radius-$R$ insertion covering of length $m+R$ is a radius-$R$ deletion covering exactly when $m\le3$. For $q\ge3$ this holds exactly when $m\le2$. For $q=1$ it holds for every $m$.
+\end{corollary}
+\begin{proof}
+All binary targets of length at most three satisfy Theorem~\ref{th:main}. At every $m\ge4$, the word $01^{m-2}0$ is excluded. For $q\ge3$, every word of length at most two qualifies. At each $m\ge3$ one can use three distinct letters, for instance $abc\,a^{m-3}$. Lemma~\ref{lem:dual} gives an explicit insertion covering missing each displayed target. A unary alphabet has a single word of each length.
+\end{proof}
+
+\begin{table}[h]
+\centering\small
+\caption{Forced targets among all $q^m$ words. Each entry holds at every positive radius.}
+\label{tab:count}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Alphabet size & $m=2$ & $m=3$ & $m=4$ & $m=5$ & $m=6$\\
+\midrule
+$q=2$ & 4/4 & 8/8 & 14/16 & 22/32 & 32/64\\
+$q=3$ & 9/9 & 21/27 & 39/81 & 63/243 & 93/729\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The minimum codeword length at which an insertion covering can miss a deletion target is $R+4$ over two letters and $R+3$ over at least three. The reverse implication can fail earlier. For example, at $R=1$ the binary code $\{\word{01}\}$ has both one-bit words in its deletion shadow and misses $\word{000}$ under insertion. See also \cite[Theorem III.1]{xie}. For fixed $q\ge2$ the intersection grows only quadratically with $m$, even though each covering meets every upper-layer constraint. Formula~\eqref{eq:count} concerns the intersection over all coverings. Minimizing the size of one covering or its individual shadow is a different extremal question.
+
+\newpage
+\section{Formalization and reproducibility}
+The companion file \code{ForcedShadows.lean} uses Lean 4.19.0 and its standard library. It represents words as lists and uses \code{List.Sublist} for the subsequence relation. A codebook is a predicate restricted to the required length in \code{InsertionCover}. All quantifiers over words, radii and codes in the main theorem are symbolic. The catalog contains each forced word exactly once. The companion \code{ExactDeletesAudit.lean} also proves the classification using fixed-length codebooks and a relation that explicitly counts deletions.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.39\linewidth}p{0.53\linewidth}@{}}
+\toprule
+Mathematical statement & Lean declarations in \code{ForcedShadows}\\
+\midrule
+Host duality and avoidance & \code{forced\_iff\_protected}, \code{avoidance\_code}\\
+Binary and general classification & \code{forced\_iff\_no\_obstruction}, \code{forced\_iff\_interval}\\
+Exact catalog over $q$ letters & \code{palette\_spec}, \code{palette\_unique}, \code{palette\_length}\\
+Two full-shadow thresholds & \code{binary\_threshold}, \code{larger\_alphabet\_threshold}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An independent Python program represents words by base-$q$ integers. For each codeword it unions the target sets of its deletion descendants. For each host it intersects these sets over all its codeword descendants, then unions the results over hosts. The routine compares the resulting set, word by word, with the change-position criterion. For $q=2,3,4,5$ respectively, it tests all $0\le m\le M,\ 1\le R\le S$ with $(M,S)=(11,3),(6,2),(4,2),(3,1)$. The 64 parameter triples involve 539,002 host instances. A second routine checks all 131,856 codebooks across five small triples directly. At $R=1$, the avoidance codes for $\word{0110}$ and $\word{0101}$ both have size 26. The first covers all 64 hosts. The second misses exactly $\word{010101}$. The source, per-case counts and Lean axiom audit accompany the manuscript.
+
+\paragraph{AI assistance.}
+Jiacong Liang commissioned a search for a formally verifiable mathematical result. OpenAI Codex searched the literature, selected the problem, formulated the classification, developed the proofs, wrote and ran the Lean and Python checks, and drafted the manuscript.
+
+\begin{thebibliography}{9}\small
+\bibitem{lenz} A. Lenz, C. Rashtchian, P. H. Siegel, and E. Yaakobi.
+Covering codes using insertions or deletions.
+\emph{IEEE Transactions on Information Theory} \textbf{67} (2021), 3376--3388.
+\doi{10.1109/TIT.2020.2985691}.
+\bibitem{xie} C. Xie, Y. Sun, and G. Ge.
+New bounds for covering codes under insertions or deletions.
+\href{https://arxiv.org/abs/2606.15379v1}{arXiv:2606.15379v1}, 13 June 2026.
+\bibitem{balls} D. Bar-Lev, O. Sabary, Y. Gershon, and E. Yaakobi.
+The intersection of insertion and deletion balls.
+\emph{2021 IEEE Information Theory Workshop} (2021).
+\doi{10.1109/ITW48936.2021.9611515}.
+\bibitem{ron} D. Ron and A. Rosin.
+Optimal distribution-free sample-based testing of subsequence-freeness with one-sided error.
+\emph{ACM Transactions on Computation Theory} \textbf{14}(1) (2022), Art.~4.
+\doi{10.1145/3512750}.
+\end{thebibliography}
+\end{document}

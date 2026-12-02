@@ -1,0 +1,16 @@
+Checked (UTC): 2026-12-01T17:23:27Z
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Command: lean --trust=0 -DwarningAsError=true Forced.lean
+Forced.lean SHA-256: cb134b09007f779d7b27a61032058b015197a36faf8878a2eabbec33c74c316d
+'ForcedDescendants.avoiding_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.forced_iff_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.forced_iff_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.alphabet_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.forced_iff_accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.words_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.forced_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.binary_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.larger_alphabet_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.joint_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedDescendants.sharp_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0

@@ -1,0 +1,8 @@
+m=4 R=1 omitted=((0, 1, 1, 0),) code_size=26 missing_hosts=0 shadow=15
+m=4 R=1 omitted=((1, 0, 0, 1),) code_size=26 missing_hosts=0 shadow=15
+m=4 R=1 omitted=((0, 1, 1, 0), (1, 0, 0, 1)) code_size=20 missing_hosts=2 shadow=14
+m=4 R=2 omitted=((0, 1, 1, 0),) code_size=42 missing_hosts=0 shadow=15
+m=4 R=2 omitted=((1, 0, 0, 1),) code_size=42 missing_hosts=0 shadow=15
+m=4 R=2 omitted=((0, 1, 1, 0), (1, 0, 0, 1)) code_size=26 missing_hosts=2 shadow=14
+reverse example: C={01}, both one-bit words covered, host 000 missed
+PASS total_triples=124 positive_radius_triples=94 zero_radius_triples=30 word_cases=4591 position_subset_comparisons=7

@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=24mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,fontspec,xeCJK,xcolor,fancyhdr}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}}
+{\setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={插入覆盖码删除影中的必含词},pdfauthor={梁家聪}}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+\newcommand{\subw}{\preceq}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\word}[1]{\mathtt{#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 插入覆盖码删除影中的必含词}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries 插入覆盖码删除影中的必含词\par}
+\vspace{5pt}
+{\large Forced deletion shadows of insertion-covering codes\par}
+\vspace{9pt}
+{\large 梁家聪\par}
+{\small 研究手稿 v1.1 \quad 2026 年 12 月 2 日\par}
+\end{center}
+\begin{quotation}\small
+\noindent\textbf{摘要}\quad 给定一个长度为 $m+R$ 的码，若任意长度为 $m+2R$ 的词都含有一个码字作为子序列，则称其为半径 $R$ 的插入覆盖码。本文确定哪些长度为 $m$ 的词必定是某个码字的子序列。对每个正整数 $R$，必要且充分的条件是目标词至多使用两种字母，且相邻字母发生变化的位置构成一个连续区间，允许该区间为空。当字母表大小为 $q$、$m\ge1$ 时，恰有 $q+q(q-1)\binom m2$ 个这样的词。由此得到插入覆盖蕴含完全删除覆盖的精确长度阈值。证明对每个必含词构造一个可承受任意 $R$ 次删除的长词，对每个可遗漏的目标给出显式覆盖码。分类、计数及阈值均经 Lean~4 形式化验证。
+
+\smallskip\noindent\textbf{关键词}\quad 插入覆盖码，删除影，子序列，游程，形式化证明
+\end{quotation}
+
+\section{问题与主定理}
+设 $\A$ 是大小为 $q\ge1$ 的有限字母表。记 $w\subw z$ 表示可以在 $z$ 中按严格递增的位置读出 $w$，所选位置允许有间隔。设 $m\ge0,\ R\ge1$。若对每个 $z\in\A^{m+2R}$ 都存在 $c\in C\subseteq\A^{m+R}$ 使 $c\subw z$，称 $C$ 为插入覆盖码。其半径 $R$ 的\emph{删除影}为
+\[
+     \D_R(C)=\{w\in\A^m:\ \text{存在 }c\in C\text{ 使 }w\subw c\}.
+\]
+记 $\F_q(m,R)$ 为所有上述覆盖码的删除影的交集，称其中的词为\emph{必含词}。令 $J(w)=\{i:1\le i<m,\ w_i\ne w_{i+1}\}$。
+
+\begin{theorem}\label{main}
+对任意 $m\ge0,\ R\ge1$，有 $w\in\F_q(m,R)$ 当且仅当 $w$ 至多含两种不同字母，且 $J(w)$ 为整数区间或空集。
+\end{theorem}
+
+例如，$\word{0101}$ 的变化位置是 $\{1,2,3\}$，故每个相应覆盖码都有一个码字包含它。$\word{0110}$ 的变化位置是 $\{1,3\}$，故存在覆盖码遗漏它。每个目标词可以有各自的反例覆盖码。
+
+Lenz 等研究了插入覆盖码和删除覆盖码的最小规模 \cite{lenz}。Xie、Sun 与 Ge 给出长度 $R+4$ 的二元反例，所用码字均避开子序列 $\word{0110}$，并把两种覆盖性质的分离推广到更长码字 \cite[定理 III.2、注 III.3]{xie}。本文判定每个短词是否必含，并确定插入覆盖码可以遗漏删除目标的最短码字长度。指定中心的插入球与删除球的交集已有精确结果和算法 \cite{balls}。对给定文本估计消除某个子序列所需的修改量也已有研究 \cite{ron}。本文允许选择长词，考察它能否在规定长度内保护给定目标。
+
+\newpage
+\section{把对所有码本的量化变成一个长词}
+对 $|w|=m$，若 $|z|=m+2R$，并且从 $z$ 任删至多 $R$ 个位置后仍含有子序列 $w$，则称 $z$ \emph{保护} $w$。
+
+\begin{lemma}\label{dual}
+$w$ 是必含词当且仅当某个长词保护 $w$。由避开 $w$ 的全部码字组成的集合
+\[
+  C_w=\{c\in\A^{m+R}: w\not\subw c\}
+\]
+构成插入覆盖码当且仅当 $w$ 可以被遗漏。
+\end{lemma}
+\begin{proof}
+若 $z$ 保护 $w$，任取插入覆盖码 $C$，其中至少一个码字可以从 $z$ 删除恰好 $R$ 个位置得到。该码字必含 $w$。反过来，若每个 $z$ 都无法保护 $w$，便可从每个 $z$ 删去至多 $R$ 个位置以避开 $w$。继续删至长度 $m+R$ 仍避开 $w$，得到 $C_w$ 中的码字。因此 $C_w$ 覆盖所有长词，同时其删除影遗漏 $w$。
+\end{proof}
+
+\begin{lemma}\label{factor}
+若 $uvw$ 可以被保护，则其中的连续片段 $v$ 也可以在同一半径下被保护。
+\end{lemma}
+\begin{proof}
+从保护 $uvw$ 的长词两端分别截去 $|u|$ 和 $|w|$ 个位置。在余下部分任选至多 $R$ 个位置删除，并把同样的删除施加到原长词。保留下来的一次 $uvw$ 嵌入中，$v$ 前面有至少 $|u|$ 个位置，后面有至少 $|w|$ 个位置，所以 $v$ 的全部位置都在截取后的中段。中段长度恰好为 $|v|+2R$。
+\end{proof}
+
+对 $w$ 中每个出现的字母 $a$，用 $|w|_a$ 表示其出现次数。若 $z$ 保护 $w$，专门删除 $z$ 中至多 $R$ 个 $a$ 后，仍要留下至少 $|w|_a>0$ 个 $a$，于是
+\begin{equation}\label{freq}
+                         |z|_a\ge |w|_a+R.
+\end{equation}
+其余字母原本也至少达到 $w$ 中的相应频数，因为 $w\subw z$。若 $w$ 含三种不同字母，便需要 $|z|\ge m+3R$，超过允许的长度。以下先讨论二元字母表。
+
+\begin{lemma}\label{bad}
+设 $a,b$ 是不同的两个比特且 $k\ge2$，则 $ab^ka$ 无法被保护。
+\end{lemma}
+\begin{proof}
+由式 \eqref{freq}，长词至少含 $R+2$ 个 $a$ 和 $R+k$ 个 $b$。两数之和已达到总长度，因此两项均取等号。任选相邻的两次 $a$ 出现，删去其余全部 $a$，恰好用去 $R$ 次删除。若 $ab^ka$ 仍是子序列，这两处之间至少有 $k$ 个 $b$。共有 $R+1$ 个互不相交的间隙，故 $R+k\ge k(R+1)$，与 $R>0,\ k\ge2$ 矛盾。
+\end{proof}
+
+称连续相同字母的极大段为\emph{游程}。在二元词中，若首尾游程之间有长度 $k\ge2$ 的游程，它和紧邻的两个字母便给出连续片段 $ab^ka$。引理 \ref{factor} 和引理 \ref{bad} 排除了这类词。余下的词恰好是变化位置连续的词。
+
+\newpage
+\section{可保护词的构造及推广}
+\begin{lemma}\label{good}
+每个内部游程全为单字母的二元词均可在任意正半径 $R$ 下被保护。
+\end{lemma}
+\begin{proof}
+常值词 $a^m$ 可由 $a^{m+2R}$ 保护，此式也处理空词。对非常值词，令 $h\ge2$ 为游程数，$A_h(a)$ 为从 $a$ 开始的长度 $h$ 的交替词，令 $b$ 为其末位。目标词可写为 $w=a^p A_h(a)b^j$，其中 $p,j\ge0$ 表示首尾游程各自多出的字母数。设
+\[
+                       z_s=a^p A_{h+2s}(a)b^j,\qquad 0\le s\le R .
+\]
+从 $z_{s+1}$ 任删一个位置，所得词均包含 $z_s$。若删的是交替段中的一个字母，再舍去段内紧邻的一个字母，即得到同一起点、同一终点且缩短两位的交替段。若删的是左端的 $a$，再舍去交替段第二位，第一位就能补上左端缺少的字母。右端同理，再舍去交替段倒数第二位即可。
+
+依次揭示将删除的位置，始终跟踪一份嵌入的 $z_s$。一次删除打在该嵌入内，则由上述结论可保住 $z_{s-1}$。若打在嵌入之外，则由 $z_{s-1}\subw z_s$ 也可保住 $z_{s-1}$。故从 $z_R$ 任删至多 $R$ 个位置仍然包含 $z_0=w$，且 $|z_R|=m+2R$。
+\end{proof}
+
+例如，目标 $\word{001011}$ 的内部游程均为单字母。取 $R=1$，上述构造给出 $\word{00101011}$。从这个八位词删掉任意一位，余下的七位都含有目标作为子序列。
+
+\begin{proof}[定理 \ref{main} 的证明]
+任意逐字母映射 $f$ 都保持保护关系。对映射后长词的任一组删除，可在映射前的相同位置施加删除，再将幸存的嵌入逐位映射。对至多用两种字母的非常值目标，将这两种字母分别映为 $0,1$，对其余字母任意定义映射。若原词可保护，所得二元词也可保护，故变化位置必须连续。反过来，二元构造的长词可逐位映回这两种字母。三种字母的情形已由式 \eqref{freq} 排除，常值词与空词已直接处理。最后应用引理 \ref{dual}。
+\end{proof}
+
+\begin{corollary}\label{cnt}
+当 $m\ge1$ 时，$\displaystyle |\F_q(m,R)|=q+q(q-1)\binom m2$。当 $m=0$ 时，恰有一个必含词。
+\end{corollary}
+\begin{proof}
+常值词有 $q$ 个。每个非常值必含词都由首位字母、另一种字母以及 $m-1$ 个相邻边界中的一个非空区间唯一决定。在所选区间内的每个边界切换字母，即可从数据还原目标词。共有 $\binom m2$ 个这样的区间。
+\end{proof}
+
+\begin{corollary}\label{cut}
+对二元字母表，所有半径 $R$ 的插入覆盖码都完全删除覆盖，当且仅当 $m\le3$。对 $q\ge3$，条件为 $m\le2$。对一元字母表，每个长度都成立。
+\end{corollary}
+\begin{proof}
+所有长度至多三的二元词均满足主定理。对每个 $m\ge4$，目标 $01^{m-2}0$ 给出反例。若 $q\ge3$，长度至多二的词均满足主定理，长度 $m\ge3$ 则可取 $abc\,a^{m-3}$，其中 $a,b,c$ 两两不同。引理 \ref{dual} 把这些目标直接转化为反例码。一元字母表的每一层只有一个词。
+\end{proof}
+
+\newpage
+\section{形式化证明与独立核对}
+码字长度为 $n=m+R$。一个插入覆盖码要能遗漏某个删除目标，最短码字长度在二元情形是 $R+4$，在至少三元情形是 $R+3$。反方向可更早失效。例如 $R=1$ 时，二元码 $\{\word{01}\}$ 的删除影含 $0,1$，但插入一位得不到 $\word{000}$。另见文献 \cite[定理 III.1]{xie}。表 \ref{tbl} 列出必含词的数目。
+
+\begin{center}
+\small
+\refstepcounter{table}\label{tbl}\textbf{表 \thetable}\quad 必含词数与全部词数之比，适用于每个 $R\ge1$\\[5pt]
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+字母表大小 & $m=2$ & $m=3$ & $m=4$ & $m=5$ & $m=6$\\
+\midrule
+$q=2$ & 4/4 & 8/8 & 14/16 & 22/32 & 32/64\\
+$q=3$ & 9/9 & 21/27 & 39/81 & 63/243 & 93/729\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+证明文件 \code{ForcedShadows.lean} 仅依赖 Lean 4.19.0 的标准库。词用列表表示，子序列关系使用 \code{List.Sublist}，任意码本用限制在指定长度上的谓词表示。主分类的声明为 \code{forced\_iff\_interval}。对有限字母表，\code{palette\_spec} 证明枚举恰好得到全部必含词，\code{palette\_unique} 证明每个词只出现一次，\code{palette\_length} 给出枚举长度。两个阈值分别对应 \code{binary\_threshold} 和 \code{larger\_alphabet\_threshold}。\code{ExactDeletesAudit.lean} 另用定长码本和显式计数的删除关系核对了主定理。
+
+独立 Python 程序把词编码为 $q$ 进制整数。对每个码字汇总其包含的全部短词，对每个长词在所有可能的码字后代之间取交集，再跨长词取并集。程序逐词比对所得集合与主定理的判据。对 $q=2,3,4,5$，依次取 $(M,S)=(11,3),(6,2),(4,2),(3,1)$，检查全部 $0\le m\le M,\ 1\le R\le S$。共核对 64 组参数、539,002 个长词实例。另一个子程序从覆盖定义直接枚举了五组参数下的全部 131,856 个码本，两项核对均通过。
+
+一个可手查的对照是 $m=4,\ R=1$。避开 $\word{0110}$ 和避开 $\word{0101}$ 的五位码本各有 26 个码字。前者覆盖全部 64 个六位长词，后者恰好漏掉 $\word{010101}$。附带的复现程序还直接检查了较长的二元障碍 $\word{01110}$ 和三元障碍 $\word{012}$。
+
+\smallskip\noindent\textbf{人工智能使用说明}\quad 梁家聪提出寻找并形式化验证一项数学结果的研究任务。具体选题、文献检索、分类猜想、证明推导、Lean 和 Python 程序的编写与运行以及手稿起草由 OpenAI Codex 完成。
+
+\begin{thebibliography}{9}\small
+\bibitem{lenz} A. Lenz, C. Rashtchian, P. H. Siegel, and E. Yaakobi.
+Covering codes using insertions or deletions. \emph{IEEE Transactions on Information Theory} \textbf{67} (2021), 3376--3388. \doi{10.1109/TIT.2020.2985691}.
+\bibitem{xie} C. Xie, Y. Sun, and G. Ge.
+New bounds for covering codes under insertions or deletions.
+\href{https://arxiv.org/abs/2606.15379v1}{arXiv:2606.15379v1}, 13 June 2026.
+\bibitem{balls} D. Bar-Lev, O. Sabary, Y. Gershon, and E. Yaakobi.
+The intersection of insertion and deletion balls. \emph{2021 IEEE Information Theory Workshop} (2021). \doi{10.1109/ITW48936.2021.9611515}.
+\bibitem{ron} D. Ron and A. Rosin.
+Optimal distribution-free sample-based testing of subsequence-freeness with one-sided error.
+\emph{ACM Transactions on Computation Theory} \textbf{14}(1) (2022), Art.~4. \doi{10.1145/3512750}.
+\end{thebibliography}
+\end{document}

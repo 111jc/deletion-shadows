@@ -1,0 +1,22 @@
+Binary m=4: enumerate all 65,536 candidate shadow sets for each radius
+  r=1, exact shadows=3, size of intersection=14, minimum size=15, missing=[(), ('0110',), ('1001',)]
+  r=2, exact shadows=3, size of intersection=14, minimum size=15, missing=[(), ('0110',), ('1001',)]
+  r=3, exact shadows=3, size of intersection=14, minimum size=15, missing=[(), ('0110',), ('1001',)]
+  r=4, exact shadows=3, size of intersection=14, minimum size=15, missing=[(), ('0110',), ('1001',)]
+  r=5, exact shadows=3, size of intersection=14, minimum size=15, missing=[(), ('0110',), ('1001',)]
+Direct enumeration of all codebooks on small parameter triples
+  q=1, m=0, r=2, codebooks=2, insertion covers=1
+  q=1, m=4, r=3, codebooks=2, insertion covers=1
+  q=2, m=0, r=2, codebooks=16, insertion covers=4
+  q=2, m=3, r=0, codebooks=256, insertion covers=1
+  q=2, m=2, r=2, codebooks=65536, insertion covers=11824
+  q=2, m=3, r=1, codebooks=65536, insertion covers=3821
+  q=3, m=1, r=1, codebooks=512, insertion covers=39
+  q=4, m=1, r=1, codebooks=65536, insertion covers=921
+Higher alphabets: compare individual target membership and cardinality
+  q=3, m=3, r=1, forced=21/27
+  q=3, m=3, r=2, forced=21/27
+  q=3, m=4, r=1, forced=39/81
+  q=4, m=3, r=1, forced=40/64
+  q=5, m=3, r=1, forced=65/125
+All independent checks passed.

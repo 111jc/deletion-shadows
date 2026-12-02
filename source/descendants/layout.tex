@@ -1,0 +1,32 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=25mm,bottom=25mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}
+  {\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}\setCJKmonofont{SimSun}}
+  {\setCJKmainfont[BoldFont=FandolSong-Bold,ItalicFont=FandolKai-Regular]{FandolSong-Regular}\setCJKmonofont{FandolSong-Regular}}
+\usepackage{fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdfauthor={梁家聪},pdftitle={\papertitle},pdfsubject={Insertion covering codes and deletion descendants}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\shorttitle}\fancyhead[R]{\small 梁家聪}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\subw}{\preccurlyeq}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\Sigma}
+\newcommand{\wt}[2]{\lvert #1\rvert_{#2}}
+\newcommand{\bits}[1]{\texttt{#1}}
+\newcommand{\fileid}[1]{\texttt{\small #1}}
+\newcommand{\doilink}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\theoremstyle{definition}
+\newtheorem{thm}{\resulttypename}
+\newtheorem{lem}[thm]{\lemname}
+\newtheorem{cor}[thm]{\corname}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.15em}
+\raggedbottom
