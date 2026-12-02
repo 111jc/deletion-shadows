@@ -1,5 +1,7 @@
 # 插入覆盖码必然覆盖哪些删除后代？
 
+复现包 v1.0.0 已在 Zenodo 归档，版本 DOI 为 `10.5281/zenodo.24741888`。[Zenodo 归档](https://doi.org/10.5281/zenodo.24741888) · [GitHub Release](https://github.com/111jc/deletion-shadows/releases/tag/v1.0.0)
+
 [中文阅读稿](paper/zh.pdf) · [英文阅读稿](paper/en.pdf) · [本次运行日志](review/run.log)
 
 一个词必含当且仅当它至多用两种字母且每个内部游程长度为一。二元长度四时，14 个指名的词在所有码本中都出现，而每个码本至少覆盖 15 个词，且 15 可达。

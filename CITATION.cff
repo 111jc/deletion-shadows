@@ -3,7 +3,8 @@ message: "If you use this proof and reproduction package, please cite the accomp
 type: software
 license: MIT
 title: "Which deletion descendants are forced by insertion covering? — proof and reproduction package"
-version: "1.0"
+version: "1.0.0"
+doi: "10.5281/zenodo.24741888"
 authors:
   - family-names: "Liang"
     given-names: "Jiacong"
